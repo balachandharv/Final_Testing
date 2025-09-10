@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>ℹ️</text></svg>">
+
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      padding-top: 100px; /* space for navbar */
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      width: 90%; background: rgba(0,0,0,0.85); border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.3); z-index: 1000;
+    }
+    .navbar-items {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; padding: 10px 15px;
+    }
+    .navbar-items a {
+      display: flex; align-items: center; gap: 5px;
+      color: #aaa; text-decoration: none; font-size: 0.9rem;
+      padding: 8px 12px; border-radius: 8px; transition: all 0.3s;
+    }
+    .navbar-items a i { font-size: 1rem; }
+    .navbar-items a:hover {
+      background: linear-gradient(90deg,#00f0ff,#0ff);
+      color: #000; box-shadow: 0 0 12px #0ff; transform: translateY(-2px);
+    }
+    .navbar-items a.active {
+      background: #0ff; color: #000; font-weight: 700;
+      box-shadow: 0 0 15px #0ff;
+    }
+
+    .menu-toggle { display: none; position: absolute; top: 10px; right: 20px; cursor: pointer; z-index: 1100; }
+    .menu-toggle span { display: block; width: 25px; height: 3px; background: #0ff; margin: 5px 0; transition: 0.3s; }
+
+    /* About Section */
+    #about {
+      position: relative;
+      z-index: 2;
+      padding: 10vh 5vw;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .content-box {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 30px 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(9px);
+      max-width: 900px;
+      width: 90%;
+      text-align: center;
+    }
+    #about h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #00f0ff, #a020f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 4px;
+      font-weight: 700;
+      font-family: 'Fira Code', monospace;
+    }
+    #about p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-family: 'Fira Code', monospace;
+      color: #ccc;
+    }
+
+    /* Binary Canvas */
+    #binaryBG {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar { width: 95%; }
+      .navbar-items {
+        display: none; flex-direction: column; gap: 10px;
+        padding: 10px; background: rgba(0,0,0,0.9);
+        border-radius: 10px; position: absolute; top: 50px; left: 0; width: 100%;
+      }
+      .navbar-items a { font-size: 0.9rem; padding: 8px; }
+      .menu-toggle { display: block; }
+      #about { padding: 8vh 5vw; }
+      #about p { font-size: 1rem; line-height: 1.6; }
+    }
+    @media (max-width: 480px) {
+      #about h2 { font-size: 1.8rem; }
+      #about p { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="navbar-items">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a>
+    <a href="event.html"><i class="fas fa-calendar-alt"></i> Event</a>
+    <a href="timeline.html"><i class="fas fa-stream"></i> Timeline</a>
+    <a href="expo.html"><i class="fas fa-laptop-code"></i> Project Expo</a>
+    <a href="prizes.html"><i class="fas fa-trophy"></i> Prizes</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  </div>
+</div>
+
+<!-- About Section -->
+<section id="about">
+  <div class="content-box">
+    <h2 style=font-family:firacode>About Project Expo</h2>
+    <p style=font-family:firacode>
+      The <b>National Level Project Expo – Zenofest</b>, organized by the
+      <b>Tech Titans Association</b>, Department of <b>Information Technology</b>,
+      <b>PSR Engineering College</b>, provides a vibrant platform for students to
+      showcase their <b>innovative ideas, technical projects, and creative solutions</b>.
+    </p>
+    <p style=font-family:firacode>
+      This expo encourages <b>innovation, teamwork, and problem-solving</b> while
+      offering students the opportunity to present their work to faculty, peers, and
+      industry experts. It bridges the gap between <b>theory</b> and
+      <b>practical application</b>, preparing young minds for research,
+      entrepreneurship, and real-world challenges.
+    </p>
+  </div>
+</section>
+
+<!-- Binary Rain -->
+<canvas id="binaryBG"></canvas>
+<script>
+  // Navbar toggle
+  function toggleMenu(){
+    const menu = document.querySelector('.navbar-items');
+    menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+  }
+
+  // Binary Rain Background
+  const canvas = document.getElementById('binaryBG');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const cols = Math.floor(canvas.width / 20) + 1;
+  const ypos = Array(cols).fill(0);
+
+  function binaryRain() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = Math.random() > 0.5 ? "#00f0ff" : "#a020f0";
+    ctx.font = "18px Orbitron";
+    ypos.forEach((y, ind) => {
+      const text = Math.random() > 0.5 ? "0" : "1";
+      const x = ind * 20;
+      ctx.fillText(text, x, y);
+      if (y > canvas.height + Math.random() * 10000) ypos[ind] = 0;
+      else ypos[ind] = y + 20;
+    });
+  }
+  setInterval(binaryRain, 60);
+
+  window.addEventListener('resize', ()=> {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+</body>
+</html>
